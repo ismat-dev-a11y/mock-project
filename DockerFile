@@ -1,0 +1,5 @@
+FROM python3
+WORKDIR /apps
+COPY .apps
+CMD ["python3", "manage.py", "runserver"]
+
