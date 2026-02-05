@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from rest_framework import generics
+from rest_framework import generics, viewsets
 from rest_framework.permissions import IsAuthenticated
 from rest_framework import generics, exceptions
 
@@ -8,18 +8,14 @@ from .models import Test, Question
 from .serializers import TestSerializers, QuestionSerializer, QuestionStudentSerializer, QuestionTeacherSerializer, TestPublishSerializer
 from apps.users.permissions import IsMentor
 
-class TestCreateView(generics.ListCreateAPIView):
+class TestViewSetModel(viewsets.ModelViewSet):
   queryset = Test.objects.all()
   serializer_class = TestSerializers
   permission_classes = [IsAuthenticated, IsMentor]
 
-class TestUpdateDeleteView(generics.RetrieveUpdateDestroyAPIView):
-  queryset = Test.objects.all()
-  serializer_class = TestSerializers
-  permission_classes = [IsAuthenticated]
-
 # adding question
 class QuestionAddToTestView(generics.ListCreateAPIView):
+    serializer_class = QuestionSerializer
     permission_classes = [IsAuthenticated]
 
     def get_queryset(self):
@@ -27,8 +23,7 @@ class QuestionAddToTestView(generics.ListCreateAPIView):
         return Question.objects.filter(test_id=test_id)
 
     def get_serializer_class(self):
-        user = self.request.user
-        if user.role == 'teacher':
+        if self.request.method == 'POST':
             return QuestionTeacherSerializer
         return QuestionStudentSerializer
 

@@ -18,3 +18,7 @@ class UserProfileSerializers(serializers.ModelSerializer):
     validated_data.pop('password2')
     user = UserProfile.objects.create_user(**validated_data)
     return user
+
+class LoginSerializser(serializers.Serializer):
+  email = serializers.EmailField()
+  otp_code = serializers.CharField(max_length=6)

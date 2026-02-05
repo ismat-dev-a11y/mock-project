@@ -6,7 +6,7 @@ from django.core.mail import send_mail
 from rest_framework_simplejwt.tokens import RefreshToken
 from rest_framework.views import APIView
 # local
-from .serializers import UserProfileSerializers
+from .serializers import UserProfileSerializers, LoginSerializser
 from .models import UserProfile
 from .permissions import IsAdmin, IsMentor, IsStudent
 from .utilis import generate_otp, otp_is_valid
@@ -40,6 +40,7 @@ class RegisterApiView(generics.CreateAPIView):
       return Response(serializer.errors, status=400)
 
 class LoginApiView(generics.CreateAPIView):
+   serializer_class = LoginSerializser
    permission_classes = [AllowAny]
 
    def post(self, request, *args, **kwargs):

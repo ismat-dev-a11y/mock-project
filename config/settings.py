@@ -13,6 +13,16 @@ DEBUG = os.getenv("DEBUG") == "True"
 ALLOWED_HOSTS = []
 AUTH_USER_MODEL = 'users.UserProfile'
 INSTALLED_APPS = [
+    "unfold",
+    "unfold.contrib.filters",
+    "unfold.contrib.forms",
+    "unfold.contrib.inlines",
+    "unfold.contrib.import_export",
+    "unfold.contrib.guardian",
+    "unfold.contrib.simple_history",
+    "unfold.contrib.location_field",                                                                                                            
+    "unfold.contrib.constance",
+
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
@@ -102,8 +112,8 @@ SIMPLE_JWT = {
 }
 
 SPECTACULAR_SETTINGS = {
-    "TITLE": "Training CRM API",
-    "DESCRIPTION": "Production-grade CRM API for training centers",
+    "TITLE": "Mock Project",
+    "DESCRIPTION": "Production-grade MOCK Project API for training centers",
     "VERSION": "1.0.0",
     "SERVE_INCLUDE_SCHEMA": False,
 }

@@ -30,6 +30,7 @@ class QuestionSerializer(serializers.ModelSerializer):
         model = Question
         fields = '__all__'
         extra_kwargs = {
+           'test': {'read_only': True},
             'correct_option': {'write_only': True},
         }
 

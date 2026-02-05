@@ -38,7 +38,7 @@ class AnswerSubmitSerializers(serializers.ModelSerializer):
     selected_option = attrs['selected_option']
     now = timezone.now()
 
-    if submission.status != 'in_process':
+    if submission.status != 'in_progress':
       raise serializers.ValidationError(
         "Bu test allawachon yakunlangan"
       )
@@ -51,7 +51,7 @@ class AnswerSubmitSerializers(serializers.ModelSerializer):
       raise serializers.ValidationError(
         "Savol bu test ga tegishli emas"
       )
-    test_duration = submission.text.duration_minutes
+    test_duration = submission.test.duration_minutes
     end_time = submission.started_at + timezone.timedelta(minutes=test_duration)
     if now > end_time:
       raise serializers.ValidationError(

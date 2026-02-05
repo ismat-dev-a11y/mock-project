@@ -8,7 +8,7 @@ def generate_otp(user):
     user.save(update_fields=['otp_code', 'otp_created_at'])
     return otp
 
-def otp_is_valid(user, expiry_seconds=1000):
+def otp_is_valid(user, expiry_seconds=10000):
     if not user.otp_created_at:
         return False
     return (timezone.now() - user.otp_created_at).total_seconds() < expiry_seconds
